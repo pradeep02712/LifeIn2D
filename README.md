@@ -1,24 +1,57 @@
 # LifeIn2D
-Submission for GameDev.tv Game Jam 2023
 
-Heloo, This is a small game made by students from IIIT Bhopal. To complete the game, you need to solve the puzzle. Use the F key to interact with objects.
+A first-person 3D puzzle game that runs in the browser, built with p5.js and WebGL as a submission for GameDev.tv Game Jam 2023.
 
-!!WARNING!!
-Do NOT interact with the ghost until you are sure of the answer.
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
+![p5.js](https://img.shields.io/badge/p5.js-WebGL-ED225D?logo=p5dotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0-blue)
 
-If you are stuck somewhere, press CTRL + R to reload the game.
+> **Origin.** This repository is a copy of [GameVitaFragments/LifeIn2D](https://github.com/GameVitaFragments/LifeIn2D), made by students from IIIT Bhopal. Credit for the game belongs to that team; see its commit history for the individual authors.
 
-## How to Contribute ?
+## Gameplay
 
-### Bug Report and Fix
-1. Create a "New Issue" in Issues tab
-2. Fill in the details and submit
-3. Whoever wants to fix the bug can fork the repository as per below and work on it
+Explore two connected maps, talk to the ghost, collect items into your inventory and solve the puzzle to finish.
 
-### Code Contribution
-1. Fork the repository
-2. Do the necessary changes, updates and bug fixes
-3. Submit a Pull Request
-4. We will review it and merge
+> Do not interact with the ghost until you are sure of the answer. If you get stuck, reload the page.
 
-Note: For information regarding how to do Issues, Forks and Pull Requests, check out GitHub Documentation, online resources or ask us in the group
+| Action | Control |
+|---|---|
+| Move | `W` `A` `S` `D` or arrow keys |
+| Look | Mouse |
+| Interact | `F` |
+| Confirm | `Enter` |
+
+## Features
+
+- First-person camera with collision detection (axis-aligned bounding boxes)
+- Maps loaded from CSV files, with teleporters between them
+- OBJ models, inventory and dialogue system
+- Drag-and-drop element board
+- Custom GLSL shaders and background music
+
+## Run locally
+
+Assets are loaded over HTTP, so serve the folder rather than opening `index.html` directly.
+
+```bash
+git clone https://github.com/pradeep02712/LifeIn2D.git
+cd LifeIn2D
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in a browser with WebGL support.
+
+## Project layout
+
+```text
+index.html    Entry page
+sketch.js     Setup, game state and render loop
+classes/      Player, camera, map, inventory, dialogue, items, teleporter, sound
+Shaders/      GLSL shaders
+assets/       Maps, models, sprites, textures, audio, fonts
+lib/          p5.js and p5.sound
+```
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
